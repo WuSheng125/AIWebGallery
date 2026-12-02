@@ -20,7 +20,10 @@ const demos = [
   { id: 'gemini-4-argon-high', assets: ['index.html', 'styles.css', 'js', 'vendor/three.min.js'] },
   { id: 'gemini-4-carbon-high', directory: 'dist' },
   { id: 'gemini-4-hydrogen-xhigh', directory: 'dist' },
+  { id: 'gemini-4-neon-high', assets: ['index.html', 'css', 'js'] },
   { id: 'glm-5.3-max', assets: ['index.html', 'css', 'js'] },
+  { id: 'glm-5.4-max-1', directory: 'dist' },
+  { id: 'glm-5.4-max-2', assets: ['index.html', 'style.css', 'app.js'] },
   { id: 'gpt-6-astra-ultra', assets: ['index.html', 'style.css', 'renderer.js', 'app.js'] },
   { id: 'gpt-6.1-sol-ultra', assets: [{ source: 'gargantua.html', target: 'index.html' }] },
   { id: 'gpt-6.1-terra-ultra', assets: ['index.html', 'style.css', 'blackhole.js', 'app.js'] },
@@ -37,6 +40,7 @@ const demos = [
   { id: 'qwen3.8-max-0902-high', assets: ['index.html', 'css', 'js'] },
   { id: 'qwen4-max-preview-xhigh', assets: ['index.html', 'css', 'js', 'vendor/three.min.js'] },
   { id: 'qwen4-max-xhigh', assets: ['index.html', 'css', 'js'] },
+  { id: 'step-5-high', directory: 'dist' },
   { id: 'step-5-preview-high', assets: ['index.html', 'css', 'js', 'shaders'] },
 ];
 

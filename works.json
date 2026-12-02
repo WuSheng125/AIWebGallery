@@ -163,6 +163,22 @@
     "preview": "previews/gemini-4-hydrogen-xhigh.jpg"
   },
   {
+    "id": "gemini-4-neon-high",
+    "model": "Gemini 4 Neon",
+    "类别": "gemini",
+    "effort": "High",
+    "durationSeconds": 1069,
+    "cost": "2.33 USD",
+    "harness": "Antigravity",
+    "testDate": "2026/11/24",
+    "stack": [
+      "JavaScript",
+      "WebGL 2"
+    ],
+    "entry": "demos/gemini-4-neon-high/index.html",
+    "preview": "previews/gemini-4-neon-high.jpg"
+  },
+  {
     "id": "glm-5.3-max",
     "model": "GLM 5.3",
     "类别": "glm",
@@ -177,6 +193,42 @@
     ],
     "entry": "demos/glm-5.3-max/index.html",
     "preview": "previews/glm-5.3-max.jpg"
+  },
+  {
+    "id": "glm-5.4-max-1",
+    "model": "GLM 5.4",
+    "类别": "glm",
+    "effort": "Max",
+    "durationSeconds": 4728,
+    "cost": "未记录",
+    "harness": "CodeBuddy",
+    "testDate": "2026/11/25",
+    "stack": [
+      "JavaScript",
+      "Three.js",
+      "GLSL",
+      "Vite"
+    ],
+    "entry": "demos/glm-5.4-max-1/index.html",
+    "preview": "previews/glm-5.4-max-1.jpg"
+  },
+  {
+    "id": "glm-5.4-max-2",
+    "model": "GLM 5.4",
+    "类别": "glm",
+    "effort": "Max",
+    "durationSeconds": 2429,
+    "cost": "24.22 CNY",
+    "harness": "DSH",
+    "testDate": "2026/12/02",
+    "stack": [
+      "JavaScript",
+      "Three.js",
+      "GLSL",
+      "esbuild"
+    ],
+    "entry": "demos/glm-5.4-max-2/index.html",
+    "preview": "previews/glm-5.4-max-2.jpg"
   },
   {
     "id": "gpt-6-astra-ultra",
@@ -435,6 +487,24 @@
     ],
     "entry": "demos/qwen4-max-xhigh/index.html",
     "preview": "previews/qwen4-max-xhigh.jpg"
+  },
+  {
+    "id": "step-5-high",
+    "model": "Step 5",
+    "类别": "step",
+    "effort": "High",
+    "durationSeconds": 667,
+    "cost": "3.44 CNY",
+    "harness": "DSH",
+    "testDate": "2026/12/02",
+    "stack": [
+      "JavaScript",
+      "Three.js",
+      "GLSL",
+      "Vite"
+    ],
+    "entry": "demos/step-5-high/index.html",
+    "preview": "previews/step-5-high.jpg"
   },
   {
     "id": "step-5-preview-high",

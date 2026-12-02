@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#04050a" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2304050a'/%3E%3Cellipse cx='32' cy='33' rx='26' ry='4.5' fill='%23f0a850'/%3E%3Ccircle cx='32' cy='32' r='13' fill='%2304050a' stroke='%23ffd9a0' stroke-width='3'/%3E%3C/svg%3E"
+    />
+    <title>Gargantua · 黑洞实时渲染</title>
+    <meta
+      name="description"
+      content="基于 Schwarzschild 测地线光线追踪的《星际穿越》卡冈图雅风格黑洞实时渲染，含吸积盘、引力透镜与可调参数面板。"
+    />
+  </head>
+  <body>
+    <canvas id="scene"></canvas>
+
+    <header class="brand">
+      <h1>GARGANTUA</h1>
+      <p>黑洞 · 引力透镜 · 吸积盘 — 实时测地线光线追踪</p>
+    </header>
+
+    <div class="status" id="status">正在初始化…</div>
+
+    <div class="hints">
+      <span><kbd>拖拽</kbd>旋转</span>
+      <span><kbd>滚轮</kbd>缩放</span>
+      <span><kbd>空格</kbd>自动环绕</span>
+      <span><kbd>R</kbd>重置视角</span>
+      <span><kbd>H</kbd>参数面板</span>
+    </div>
+
+    <button id="panelToggle" aria-expanded="true" aria-label="显示或隐藏参数面板" title="参数面板 (H)">
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+        <path d="M2 4.5h12M2 11.5h12" />
+        <circle cx="6" cy="4.5" r="1.8" fill="currentColor" stroke="none" />
+        <circle cx="10.5" cy="11.5" r="1.8" fill="currentColor" stroke="none" />
+      </svg>
+    </button>
+
+    <aside id="panel" aria-label="参数面板">
+      <div class="panel-head">
+        <div>
+          <h2>参数控制</h2>
+          <span>PARAMETERS</span>
+        </div>
+      </div>
+      <div id="presets" class="presets"></div>
+      <div id="panelBody" class="panel-body"></div>
+    </aside>
+
+    <div id="loading" class="overlay">
+      <div class="ring"></div>
+      <p>正在加载…</p>
+    </div>
+
+    <div id="fatal" class="overlay" hidden>
+      <p></p>
+    </div>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

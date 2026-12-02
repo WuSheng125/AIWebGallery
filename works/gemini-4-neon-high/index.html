@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>GARGANTUA · 卡冈图雅黑洞实时引力透镜模拟</title>
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <div id="app">
+    <canvas id="glCanvas"></canvas>
+
+    <!-- WebGL fallback message -->
+    <div id="webglError" class="error-overlay hidden">
+      <div class="error-card">
+        <h2>WebGL 2.0 不可用</h2>
+        <p id="webglErrorText">当前浏览器或显卡环境不支持 WebGL 2.0，无法运行实时相对论光线追踪着色器。</p>
+      </div>
+    </div>
+
+    <!-- Top-left title & telemetry HUD -->
+    <header id="hudTopLeft" class="hud-panel">
+      <div class="brand-row">
+        <span class="status-dot"></span>
+        <div>
+          <h1 class="brand-title">GARGANTUA</h1>
+          <p class="brand-subtitle">卡冈图雅 · 广义相对论光线追踪模拟</p>
+        </div>
+      </div>
+      <div class="telemetry-grid">
+        <div class="tele-item">
+          <span class="tele-label">FPS / 帧耗时</span>
+          <span class="tele-value" id="teleFps">60 · 16.7ms</span>
+        </div>
+        <div class="tele-item">
+          <span class="tele-label">观测距离</span>
+          <span class="tele-value" id="teleDist">14.5 r<sub>s</sub></span>
+        </div>
+        <div class="tele-item">
+          <span class="tele-label">ISCO 内缘</span>
+          <span class="tele-value" id="teleIsco">1.64 r<sub>s</sub></span>
+        </div>
+        <div class="tele-item">
+          <span class="tele-label">引力时间膨胀</span>
+          <span class="tele-value" id="teleDilation">1.036×</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Bottom-left interaction hints & quick camera buttons -->
+    <div id="hudBottomLeft" class="hud-panel">
+      <div class="quick-cam-row">
+        <button class="chip-btn" data-cam="hero" title="电影经典视角">电影经典</button>
+        <button class="chip-btn" data-cam="equator" title="赤道平视">赤道平视</button>
+        <button class="chip-btn" data-cam="polar" title="极轴俯视">极轴俯视</button>
+        <button class="chip-btn" data-cam="grazing" title="近地平线掠飞">近距掠飞</button>
+      </div>
+      <div class="hint-row">
+        <span><kbd>左键拖拽</kbd> 旋转</span>
+        <span><kbd>滚轮</kbd> 缩放</span>
+        <span><kbd>右键拖拽</kbd> 倾角</span>
+        <span><kbd>Space</kbd> 暂停</span>
+        <span><kbd>H</kbd> 隐藏界面</span>
+      </div>
+    </div>
+
+    <!-- Floating top-right toolbar -->
+    <div id="toolbar">
+      <button id="btnPlayPause" class="icon-btn" title="暂停 / 继续 (Space)">
+        <svg id="iconPause" viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+        <svg id="iconPlay" class="hidden" viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><polygon points="6,4 20,12 6,20"/></svg>
+      </button>
+      <button id="btnScreenshot" class="icon-btn" title="保存高清截图 (PNG)">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+      </button>
+      <button id="btnResetView" class="icon-btn" title="重置视角 (R)">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+      </button>
+      <button id="btnToggleHud" class="icon-btn" title="纯净影院模式 (H)">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+      </button>
+      <button id="btnToggleSidebar" class="icon-btn active" title="展开 / 收起参数侧边栏">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/><circle cx="9" cy="6" r="2" fill="currentColor"/><circle cx="15" cy="12" r="2" fill="currentColor"/><circle cx="11" cy="18" r="2" fill="currentColor"/></svg>
+      </button>
+    </div>
+
+    <!-- Collapsible Sidebar -->
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-header">
+        <span class="sidebar-title">黑洞参数控制台</span>
+        <button id="btnResetParams" class="text-btn" title="恢复当前预设默认值">重置参数</button>
+      </div>
+
+      <div class="sidebar-scroll">
+        <!-- Presets Section -->
+        <section class="control-group">
+          <h3 class="group-title">预设黑洞模型</h3>
+          <div class="preset-grid" id="presetGrid">
+            <button class="preset-btn active" data-preset="gargantua">
+              <span class="preset-name">卡冈图雅</span>
+              <span class="preset-desc">星际穿越经典</span>
+            </button>
+            <button class="preset-btn" data-preset="kerrExtreme">
+              <span class="preset-name">极端克尔</span>
+              <span class="preset-desc">D形视界 · 强聚束</span>
+            </button>
+            <button class="preset-btn" data-preset="schwarzschild">
+              <span class="preset-name">史瓦西</span>
+              <span class="preset-desc">零自旋对称</span>
+            </button>
+            <button class="preset-btn" data-preset="quasar">
+              <span class="preset-name">蓝巨类星体</span>
+              <span class="preset-desc">炽热电蓝吸积盘</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Black Hole Spacetime Physics -->
+        <section class="control-group">
+          <h3 class="group-title">时空与引力参数</h3>
+
+          <div class="control-row">
+            <div class="control-label-row">
+              <label for="paramMass">史瓦西半径 / 质量 (r<sub>s</sub>)</label>
+              <span class="control-val" id="valMass">1.00</span>
+            </div>
+            <input type="range" id="paramMass" min="0.5" max="2.0" step="0.01" value="1.00">
+          </div>
+
+          <div class="control-row">
+            <div class="control-label-row">
+              <label for="paramSpin">克尔自旋参数 (a<sub>*</sub>)</label>
+              <span class="control-val" id="valSpin">0.72</span>
+            </div>
+            <input type="range" id="paramSpin" min="0.0" max="0.99" step="0.01" value="0.72">
+          </div>
+
+          <div class="control-row">
+            <div class="control-label-row">
+              <label for="paramLensing">引力透镜强度</label>
+              <span class="control-val" id="valLensing">1.00×</span>
+            </div>
+            <input type="range" id="paramLensing" min="0.0" max="1.8" step="0.01" value="1.00">
+          </div>
+
+          <div class="control-row">
+            <div class="control-label-row">
+              <label for="paramDoppler">相对论多普勒聚束</label>
+              <span class="control-val" id="valDoppler">0.42</span>
+            </div>
+            <input type="range" id="paramDoppler" min="0.0" max="1.0" step="0.01" value="0.42">
+          </div>
+        </section>
+
+        <!-- Accretion Disk -->
+        <section class="control-group">
+          <h3 class="group-title">吸积盘结构与热辐射</h3>
+
+          <div class="control-row">
+            <div class="control-label-row">
+              <label for="paramTemp">黑体色温 (Kelvin)</label>
+              <span class="control-val" id="valTemp">4300 K</span>
+            </div>
+            <input type="range" id="paramTemp" min="1800" max="16000" step="50" value="4300">
+          </div>
+
+          <div class="control-row">
+            <div class="control-label-row">
+              <label for="paramDiskOuter">吸积盘外半径</label>
+              <span class="control-val" id="valDiskOuter">10.5 r<sub>s</sub></span>
+            </div>
+            <input type="range" id="paramDiskOuter" min="4.5" max="16.0" step="0.1" value="10.5">
+          </div>
+
+          <div class="control-row">
+            <div class="control-label-row">
+              <label for="paramDiskThick">吸积盘厚度</label>
+              <span class="control-val" id="valDiskThick">0.32</span>
+            </div>
+            <input type="range" id="paramDiskThick" min="0.08" max="0.85" step="0.01" value="0.32">
+          </div>
+
+          <div class="control-row">
+            <div class="control-label-row">
+              <label for="paramDiskDensity">吸积盘发光亮度</label>
+              <span class="control-val" id="valDiskDensity">1.45</span>
+            </div>
+            <input type="range" id="paramDiskDensity" min="0.2" max="3.0" step="0.05" value="1.45">
+          </div>
+
+          <div class="control-row">
+            <div class="control-label-row">
+              <label for="paramTurbulence">等离子体丝状湍流</label>
+              <span class="control-val" id="valTurbulence">0.78</span>
+            </div>
+            <input type="range" id="paramTurbulence" min="0.1" max="1.4" step="0.02" value="0.78">
+          </div>
+
+          <div class="control-row">
+            <div class="control-label-row">
+              <label for="paramSpeed">开普勒旋转速度</label>
+              <span class="control-val" id="valSpeed">1.00×</span>
+            </div>
+            <input type="range" id="paramSpeed" min="0.0" max="3.0" step="0.05" value="1.00">
+          </div>
+        </section>
+
+        <!-- Starfield & Space Environment -->
+        <section class="control-group">
+          <h3 class="group-title">深空星场与环境</h3>
+
+          <div class="control-row">
+            <div class="control-label-row">
+              <label for="paramStars">背景星光强度</label>
+              <span class="control-val" id="valStars">1.15</span>
+            </div>
+            <input type="range" id="paramStars" min="0.0" max="2.5" step="0.05" value="1.15">
+          </div>
+
+          <div class="control-row">
+            <div class="control-label-row">
+              <label for="paramNebula">银河星云尘埃</label>
+              <span class="control-val" id="valNebula">0.65</span>
+            </div>
+            <input type="range" id="paramNebula" min="0.0" max="2.0" step="0.05" value="0.65">
+          </div>
+
+          <div class="toggle-row">
+            <label for="paramGrid">天球引力网格（爱因斯坦环辅助）</label>
+            <label class="switch">
+              <input type="checkbox" id="paramGrid">
+              <span class="slider"></span>
+            </label>
+          </div>
+        </section>
+
+        <!-- Cinematic Optics & Camera -->
+        <section class="control-group">
+          <h3 class="group-title">电影光学与镜头</h3>
+
+          <div class="control-row">
+            <div class="control-label-row">
+              <label for="paramBloom">HDR 辉光强度</label>
+              <span class="control-val" id="valBloom">0.58</span>
+            </div>
+            <input type="range" id="paramBloom" min="0.0" max="1.5" step="0.02" value="0.58">
+          </div>
+
+          <div class="control-row">
+            <div class="control-label-row">
+              <label for="paramAnamorphic">宽银幕水平眩光</label>
+              <span class="control-val" id="valAnamorphic">0.35</span>
+            </div>
+            <input type="range" id="paramAnamorphic" min="0.0" max="1.2" step="0.02" value="0.35">
+          </div>
+
+          <div class="control-row">
+            <div class="control-label-row">
+              <label for="paramExposure">镜头曝光度</label>
+              <span class="control-val" id="valExposure">1.05</span>
+            </div>
+            <input type="range" id="paramExposure" min="0.4" max="2.2" step="0.02" value="1.05">
+          </div>
+
+          <div class="control-row">
+            <div class="control-label-row">
+              <label for="paramRoll">镜头倾角 (Roll)</label>
+              <span class="control-val" id="valRoll">-11°</span>
+            </div>
+            <input type="range" id="paramRoll" min="-90" max="90" step="1" value="-11">
+          </div>
+
+          <div class="toggle-row">
+            <label for="paramAutoOrbit">自动缓慢环绕观察</label>
+            <label class="switch">
+              <input type="checkbox" id="paramAutoOrbit" checked>
+              <span class="slider"></span>
+            </label>
+          </div>
+        </section>
+
+        <!-- Performance & Render Quality -->
+        <section class="control-group">
+          <h3 class="group-title">渲染性能与画质</h3>
+
+          <div class="quality-tabs" id="qualityTabs">
+            <button class="q-btn" data-quality="low">低</button>
+            <button class="q-btn" data-quality="medium">中</button>
+            <button class="q-btn active" data-quality="high">高</button>
+            <button class="q-btn" data-quality="ultra">极致</button>
+          </div>
+
+          <div class="control-row">
+            <div class="control-label-row">
+              <label for="paramResScale">渲染分辨率倍率</label>
+              <span class="control-val" id="valResScale">1.00×</span>
+            </div>
+            <input type="range" id="paramResScale" min="0.5" max="1.5" step="0.05" value="1.00">
+          </div>
+        </section>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Scripts (works seamlessly on both file:// and http:// with zero external dependencies) -->
+  <script src="./js/config.js"></script>
+  <script src="./js/shaders.js"></script>
+  <script src="./js/camera.js"></script>
+  <script src="./js/renderer.js"></script>
+  <script src="./js/ui.js"></script>
+  <script src="./js/main.js"></script>
+</body>
+</html>

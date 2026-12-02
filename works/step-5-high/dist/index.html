@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#050505" />
+    <meta name="description" content="卡冈图雅黑洞交互观测台 — 实时引力透镜、吸积盘与星空模拟。" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070707'/%3E%3Ccircle cx='32' cy='32' r='12' fill='%23000000' stroke='%23d9a86c' stroke-width='2'/%3E%3Cellipse cx='32' cy='32' rx='26' ry='8' transform='rotate(-22 32 32)' fill='none' stroke='%23f0c58d' stroke-width='2'/%3E%3C/svg%3E" />
+    <title>GARGANTUA — 卡冈图雅黑洞观测台</title>
+    <script type="module" crossorigin src="./assets/index-D89pgO0M.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DWKRN0LF.css">
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="universe" aria-label="可交互的黑洞三维模拟画面"></canvas>
+
+      <div class="vignette" aria-hidden="true"></div>
+      <div class="grain" aria-hidden="true"></div>
+
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Gargantua 首页">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 44 44" fill="none">
+              <circle cx="22" cy="22" r="8.5" stroke="currentColor" stroke-width="1.2"/>
+              <ellipse cx="22" cy="22" rx="19" ry="6.5" transform="rotate(-24 22 22)" stroke="currentColor" stroke-width="1.2"/>
+              <circle cx="36.5" cy="13.8" r="2" fill="currentColor"/>
+            </svg>
+          </span>
+          <span class="brand-copy">
+            <strong>GARGANTUA</strong>
+            <small>卡冈图雅 · 引力观测台</small>
+          </span>
+        </a>
+
+        <div class="top-status" aria-label="模拟状态">
+          <span class="status-dot"></span>
+          <span>实时模拟</span>
+          <span class="status-divider"></span>
+          <span id="fpsLabel">-- FPS</span>
+        </div>
+
+        <div class="top-actions">
+          <button class="icon-button" id="captureBtn" type="button" title="保存当前画面" aria-label="保存当前画面">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 7.5h3l1.4-2h7.2l1.4 2h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
+          </button>
+          <button class="icon-button" id="fullscreenBtn" type="button" title="全屏观察" aria-label="全屏观察">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 3H3v5M16 3h5v5M3 16v5h5M21 16v5h-5"/></svg>
+          </button>
+          <button class="panel-toggle" id="panelToggle" type="button" aria-controls="controlPanel" aria-expanded="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 7h16M4 17h16"/><circle cx="9" cy="7" r="2" fill="#0b0b0b"/><circle cx="15" cy="17" r="2" fill="#0b0b0b"/></svg>
+            <span>参数</span>
+          </button>
+        </div>
+      </header>
+
+      <aside class="side-caption" aria-hidden="true">
+        <span class="side-line"></span>
+        <span>OBJECT / GARGANTUA</span>
+        <span class="side-coord">RA 17h 45m 40s&nbsp;&nbsp; DEC −29° 00′ 28″</span>
+      </aside>
+
+      <section class="object-readout" aria-label="黑洞物理数据">
+        <div class="readout-kicker"><span></span> 观测目标</div>
+        <h1>卡冈图雅</h1>
+        <p>GARGANTUA · SUPERMASSIVE BLACK HOLE</p>
+        <dl>
+          <div><dt>事件视界半径</dt><dd id="radiusValue">1.00 <small>Rs</small></dd></div>
+          <div><dt>光子球层</dt><dd id="photonValue">1.50 <small>Rs</small></dd></div>
+          <div><dt>吸积盘内缘</dt><dd id="iscoValue">3.00 <small>Rs</small></dd></div>
+        </dl>
+      </section>
+
+      <div class="view-hint" id="viewHint">
+        <span class="mouse-icon" aria-hidden="true"><i></i></span>
+        <span>拖拽旋转视角</span>
+        <b>·</b>
+        <span>滚轮缩放</span>
+      </div>
+
+      <div class="scale-indicator" aria-hidden="true">
+        <span></span>
+        <small>10 Rs</small>
+      </div>
+
+      <aside class="control-panel" id="controlPanel" aria-label="黑洞参数控制面板">
+        <div class="panel-header">
+          <div>
+            <span class="eyebrow">SIMULATION CONTROL</span>
+            <h2>时空参数</h2>
+          </div>
+          <button class="reset-button" id="resetBtn" type="button" title="恢复默认参数">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg>
+            重置
+          </button>
+        </div>
+
+        <div class="preset-block">
+          <span class="section-label">观测预设</span>
+          <div class="preset-grid">
+            <button class="preset active" data-preset="cinematic" type="button"><i class="preset-orb cinematic"></i><span>电影原貌</span></button>
+            <button class="preset" data-preset="inferno" type="button"><i class="preset-orb inferno"></i><span>炽热吸积盘</span></button>
+            <button class="preset" data-preset="azure" type="button"><i class="preset-orb azure"></i><span>冷色巨物</span></button>
+            <button class="preset" data-preset="eclipse" type="button"><i class="preset-orb eclipse"></i><span>侧视剪影</span></button>
+          </div>
+        </div>
+
+        <div class="panel-scroll">
+          <section class="control-section">
+            <div class="section-heading"><span>01</span><h3>黑洞物理</h3><i></i></div>
+
+            <label class="control-row">
+              <span class="control-label">质量 <small>MASS</small></span>
+              <output id="massOutput">1.00 <em>×10⁸ M☉</em></output>
+              <input id="mass" type="range" min="0.4" max="2.5" step="0.01" value="1" />
+              <span class="range-ends"><span>较小</span><span>较大</span></span>
+            </label>
+
+            <label class="control-row">
+              <span class="control-label">自旋 <small>SPIN</small></span>
+              <output id="spinOutput">0.60 <em>a*</em></output>
+              <input id="spin" type="range" min="0" max="0.99" step="0.01" value="0.6" />
+              <span class="range-ends"><span>静止</span><span>极速</span></span>
+            </label>
+
+            <label class="control-row">
+              <span class="control-label">透镜强度 <small>LENSING</small></span>
+              <output id="lensingOutput">1.00 <em>×</em></output>
+              <input id="lensing" type="range" min="0.45" max="1.65" step="0.01" value="1" />
+              <span class="range-ends"><span>柔和</span><span>强烈</span></span>
+            </label>
+          </section>
+
+          <section class="control-section">
+            <div class="section-heading"><span>02</span><h3>吸积盘</h3><i></i></div>
+
+            <label class="control-row">
+              <span class="control-label">温度 <small>TEMPERATURE</small></span>
+              <output id="temperatureOutput">6,500 <em>K</em></output>
+              <input id="temperature" type="range" min="2500" max="14000" step="100" value="6500" />
+              <span class="range-ends"><span>炽红</span><span>蓝白</span></span>
+            </label>
+
+            <label class="control-row">
+              <span class="control-label">盘面亮度 <small>BRIGHTNESS</small></span>
+              <output id="brightnessOutput">1.15 <em>×</em></output>
+              <input id="brightness" type="range" min="0.35" max="2.2" step="0.01" value="1.15" />
+              <span class="range-ends"><span>幽暗</span><span>耀眼</span></span>
+            </label>
+
+            <label class="control-row">
+              <span class="control-label">盘面厚度 <small>THICKNESS</small></span>
+              <output id="thicknessOutput">0.10 <em>Rs</em></output>
+              <input id="thickness" type="range" min="0.025" max="0.3" step="0.005" value="0.1" />
+              <span class="range-ends"><span>纤薄</span><span>厚重</span></span>
+            </label>
+
+            <label class="control-row">
+              <span class="control-label">旋转速度 <small>ORBIT SPEED</small></span>
+              <output id="speedOutput">1.00 <em>×</em></output>
+              <input id="speed" type="range" min="0" max="2.5" step="0.05" value="1" />
+              <span class="range-ends"><span>静止</span><span>快速</span></span>
+            </label>
+          </section>
+
+          <section class="control-section">
+            <div class="section-heading"><span>03</span><h3>观测与画面</h3><i></i></div>
+
+            <label class="control-row">
+              <span class="control-label">视角倾角 <small>INCLINATION</small></span>
+              <output id="inclinationOutput">12 <em>°</em></output>
+              <input id="inclination" type="range" min="2" max="78" step="1" value="12" />
+              <span class="range-ends"><span>侧视</span><span>俯视</span></span>
+            </label>
+
+            <label class="control-row">
+              <span class="control-label">曝光 <small>EXPOSURE</small></span>
+              <output id="exposureOutput">1.05 <em>EV</em></output>
+              <input id="exposure" type="range" min="0.45" max="1.8" step="0.01" value="1.05" />
+              <span class="range-ends"><span>低</span><span>高</span></span>
+            </label>
+
+            <label class="control-row">
+              <span class="control-label">辉光 <small>BLOOM</small></span>
+              <output id="bloomOutput">0.72</output>
+              <input id="bloom" type="range" min="0" max="1.4" step="0.01" value="0.72" />
+              <span class="range-ends"><span>锐利</span><span>柔散</span></span>
+            </label>
+
+            <div class="toggle-row">
+              <div><span>自动环绕</span><small>AUTO ORBIT</small></div>
+              <button class="switch" id="autoOrbit" type="button" role="switch" aria-checked="false"><i></i></button>
+            </div>
+            <div class="toggle-row">
+              <div><span>星空背景</span><small>STARFIELD</small></div>
+              <button class="switch on" id="starfieldToggle" type="button" role="switch" aria-checked="true"><i></i></button>
+            </div>
+          </section>
+        </div>
+
+        <div class="panel-footer">
+          <span class="live-dot"></span>
+          <span>GPU 实时光线追踪</span>
+          <span class="quality-badge" id="qualityBadge">AUTO</span>
+        </div>
+      </aside>
+
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+      <div class="loading-screen" id="loadingScreen">
+        <div class="loading-orbit"><i></i></div>
+        <span>正在弯曲时空</span>
+        <small>INITIALIZING GRAVITATIONAL LENS</small>
+      </div>
+    </div>
+
+  </body>
+</html>

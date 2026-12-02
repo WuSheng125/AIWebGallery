@@ -1,0 +1,25 @@
+{
+  "name": "gargantua-black-hole",
+  "version": "1.0.0",
+  "description": "Gargantua-style black hole: real-time Schwarzschild ray tracing with gravitational lensing, accretion disk and Doppler beaming (three.js + GLSL)",
+  "main": "index.html",
+  "scripts": {
+    "build": "node build.mjs",
+    "dev": "node build.mjs --watch --serve"
+  },
+  "keywords": [
+    "black-hole",
+    "gravitational-lensing",
+    "three.js",
+    "webgl",
+    "raytracing",
+    "interstellar"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}

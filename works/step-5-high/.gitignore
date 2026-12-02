@@ -1,0 +1,7 @@
+node_modules/
+.vite/
+.tmp/
+.edge-verify-profile/
+verification/
+*.log
+.DS_Store

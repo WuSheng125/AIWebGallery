@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="卡冈图雅风格黑洞：史瓦西时空光线追踪、引力透镜、吸积盘、多普勒集束的实时 WebGL 模拟" />
+  <title>Gargantua · 卡冈图雅 — 黑洞引力透镜实时渲染</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <canvas id="view"></canvas>
+
+  <header id="brand">
+    <h1>GARGANTUA</h1>
+    <p>卡冈图雅 · 史瓦西黑洞 · 引力透镜实时模拟</p>
+  </header>
+
+  <aside id="panel" aria-label="参数面板"></aside>
+  <div id="hud" aria-live="off"></div>
+
+  <div id="loading">
+    <div class="ring"></div>
+    <p>正在初始化…</p>
+  </div>
+  <div id="error" hidden></div>
+
+  <noscript><div id="error">需要启用 JavaScript。</div></noscript>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
