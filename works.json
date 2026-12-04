@@ -425,6 +425,24 @@
     "preview": "previews/minimax-m3-max.jpg"
   },
   {
+    "id": "minimax-m4-max",
+    "model": "MiniMax M4",
+    "类别": "minimax",
+    "effort": "Max",
+    "durationSeconds": 7771,
+    "cost": "37.11 CNY",
+    "harness": "DSH",
+    "testDate": "2026/12/04",
+    "stack": [
+      "JavaScript",
+      "Three.js",
+      "GLSL",
+      "esbuild"
+    ],
+    "entry": "demos/minimax-m4-max/index.html",
+    "preview": "previews/minimax-m4-max.jpg"
+  },
+  {
     "id": "muse-spark-1.3-xhigh",
     "model": "Muse Spark 1.3",
     "类别": "muse-spark",

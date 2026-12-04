@@ -36,6 +36,7 @@ const demos = [
   { id: 'kimi-k3.1-pro-max-2', directory: 'dist' },
   { id: 'mimo-v2.6-pro-high', assets: ['index.html', 'css', 'js'] },
   { id: 'minimax-m3-max', assets: ['index.html', 'css', 'js'] },
+  { id: 'minimax-m4-max', assets: ['index.html', 'styles.css', 'dist/app.js'] },
   { id: 'muse-spark-1.3-xhigh', assets: ['index.html'] },
   { id: 'qwen3.8-max-0902-high', assets: ['index.html', 'css', 'js'] },
   { id: 'qwen4-max-preview-xhigh', assets: ['index.html', 'css', 'js', 'vendor/three.min.js'] },

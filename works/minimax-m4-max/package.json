@@ -1,0 +1,17 @@
+{
+  "name": "gargantua-black-hole",
+  "version": "1.0.0",
+  "description": "卡冈图雅风格的黑洞引力透镜实时预览（three.js + WebGL2 片元着色器光线追踪）",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "dev": "node build.mjs --watch"
+  },
+  "dependencies": {
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}
