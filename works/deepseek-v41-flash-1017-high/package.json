@@ -6,8 +6,7 @@
   "description": "GARGANTUA — a real-time relativistic black hole rendered with WebGL2",
   "scripts": {
     "build": "esbuild src/main.js --bundle --format=iife --target=es2020 --outfile=app.js",
-    "watch": "esbuild src/main.js --bundle --format=iife --target=es2020 --outfile=app.js --watch",
-    "serve": "node tools/serve.mjs"
+    "watch": "esbuild src/main.js --bundle --format=iife --target=es2020 --outfile=app.js --watch"
   },
   "devDependencies": {
     "esbuild": "^0.28.2"
