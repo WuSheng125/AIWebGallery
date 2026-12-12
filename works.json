@@ -315,10 +315,10 @@
     "model": "GPT 6.3 Astra",
     "类别": "chatgpt",
     "effort": "Ultra",
-    "durationSeconds": null,
-    "cost": null,
-    "harness": null,
-    "testDate": null,
+    "durationSeconds": 1204,
+    "cost": "未记录",
+    "harness": "Codex",
+    "testDate": "2026/12/12",
     "stack": [
       "JavaScript",
       "WebGL 2"
