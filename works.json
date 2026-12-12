@@ -311,6 +311,22 @@
     "preview": "previews/gpt-6.2-sol-max.jpg"
   },
   {
+    "id": "gpt-6.3-astra-ultra",
+    "model": "GPT 6.3 Astra",
+    "类别": "chatgpt",
+    "effort": "Ultra",
+    "durationSeconds": null,
+    "cost": null,
+    "harness": null,
+    "testDate": null,
+    "stack": [
+      "JavaScript",
+      "WebGL 2"
+    ],
+    "entry": "demos/gpt-6.3-astra-ultra/index.html",
+    "preview": "previews/gpt-6.3-astra-ultra.jpg"
+  },
+  {
     "id": "grok-4.7-xhigh",
     "model": "Grok 4.7",
     "类别": "grok",
